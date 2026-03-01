@@ -1,26 +1,106 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Image gallery with responsive grid layout">
     <title>Grid Gallery</title>
-    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #1a1a1a;
+            color: #eee;
+            padding: clamp(1rem, 3vw, 2rem);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 120px;
+            gap: 0.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .gallery .big {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery .wide {
+            grid-column: span 2;
+        }
+
+        .gallery .wide2 {
+            grid-column: span 2;
+        }
+
+        .gallery .tall {
+            grid-row: span 2;
+        }
+
+        .gallery .tall2 {
+            grid-row: span 2;
+        }
+
+        .gallery .small {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 100px;
+            }
+
+            .gallery .big,
+            .gallery .wide,
+            .gallery .wide2 {
+                grid-column: span 2;
+            }
+
+            .gallery .tall,
+            .gallery .tall2 {
+                grid-row: span 2;
+            }
+        }
+    </style>
 </head>
 
 <body>
-
-    <div class="gallery">
-        <img src="img/a.jpg" class="big">
-        <img src="img/b.jpg" class="wide">
-        <img src="img/g.jpg" class="tall">
-        <img src="img/e.jpg" class="tall2">
-        <img src="img/d.jpg">
-        <img src="img/v.jpg">
-        <img src="img/o.jpg" class="wide2">
-        <img src="img/s.jpg" class="small">
-        <img src="img/q.jpg">
-        <img src="img/r.jpg">
-    </div>
-
+    <main class="gallery" role="list">
+        <img src="img/a.jpg" class="big" alt="" loading="lazy">
+        <img src="img/b.jpg" class="wide" alt="" loading="lazy">
+        <img src="img/g.jpg" class="tall" alt="" loading="lazy">
+        <img src="img/e.jpg" class="tall2" alt="" loading="lazy">
+        <img src="img/d.jpg" alt="" loading="lazy">
+        <img src="img/v.jpg" alt="" loading="lazy">
+        <img src="img/o.jpg" class="wide2" alt="" loading="lazy">
+        <img src="img/s.jpg" class="small" alt="" loading="lazy">
+        <img src="img/q.jpg" alt="" loading="lazy">
+        <img src="img/r.jpg" alt="" loading="lazy">
+    </main>
 </body>
 
 </html>
